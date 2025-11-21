@@ -7,6 +7,9 @@ use App\Tests\Factory\SomeEntityFactory;
 use Zenstruck\Foundry\Test\Factories;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
+/**
+ * Dans ce test, le soucis c'est qu'il ne dénormalize pas l'id de l'url dans le DTO
+ */
 class SomeEntityPutTest extends WebTestCase
 {
     use Factories;
@@ -15,6 +18,7 @@ class SomeEntityPutTest extends WebTestCase
     public function testPutUpdatesEntity(): void
     {
         $client = static::createClient();
+        $client->catchExceptions(false);
 
         $entity = SomeEntityFactory::createOne();
 
